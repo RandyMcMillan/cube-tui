@@ -6,10 +6,10 @@ use crossterm::{
     ExecutableCommand,
 };
 use std::io::{stdout, Write};
-use tui::style::Modifier;
-use tui::{backend::CrosstermBackend, layout::Rect, style::Color, widgets::Block, Terminal};
+use ratatui::style::Modifier;
+use ratatui::{backend::CrosstermBackend, layout::Rect, style::Color, widgets::Block, Terminal};
 
-use tui::style::Style;
+use ratatui::style::Style;
 
 fn color_name(color: Color) -> &'static str {
     match color {

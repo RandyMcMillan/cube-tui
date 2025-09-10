@@ -29,7 +29,7 @@ use cube_tui::local_git::local_git_test;
 use cube_tui::CompleteConfig;
 use cube_tui::WrapErr;
 use std::{error::Error, io};
-use tui::{backend::CrosstermBackend, Terminal};
+use ratatui::{backend::CrosstermBackend, Terminal};
 
 #[derive(Parser, Debug)]
 #[command(version, about, long_about = None)]
