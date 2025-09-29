@@ -1,4 +1,8 @@
-use crate::{log::Message as LogMessage, ChatPeer, Message, Ui};
+use crate::ui::Ui;
+use crate::log::LogMessage;
+use crate::chatpeer::ChatPeer;
+use crate::message::Message;
+
 use async_trait::async_trait;
 use crossterm::{
     event::{

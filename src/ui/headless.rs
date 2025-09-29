@@ -1,5 +1,5 @@
 #![allow(dead_code)]
-use crate::{log::Message as LogMessage, ChatPeer, Message, Ui};
+
 use async_trait::async_trait;
 use libp2p::core::PeerId;
 use signal_hook::{consts::SIGTERM, iterator::Signals};

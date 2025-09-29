@@ -41,16 +41,16 @@ pub fn config_path(file: &str) -> String {
         _ => unimplemented!(),
     }
     #[cfg(not(feature = "nightly"))]
-    match std::env::consts::OS {
+    match env::consts::OS {
         "linux" | "macos" => format!(
             "{}/.config/{}/{}",
-            std::env::var("HOME").unwrap(),
+            env::var("HOME").unwrap(),
             "project-template-".to_owned() + BINARY_NAME + "-bin_name",
             file
         ),
         "windows" => format!(
             "{}\\{}\\{}",
-            std::env::var("APPDATA").unwrap(),
+            env::var("APPDATA").unwrap(),
             get_binary_name(),
             file
         ),
@@ -71,7 +71,7 @@ mod tests {
             config_path("config.toml"),
             format!(
                 "{}\\{}\\config.toml",
-                std::env::var("APPDATA").unwrap(),
+                env::var("APPDATA").unwrap(),
                 &BINARY_NAME.clone()
             )
         );
@@ -85,7 +85,7 @@ mod tests {
             config_path("config.toml"),
             format!(
                 "{}/.config/project-template-{}-bin_name/config.toml",
-                std::env::var("HOME").unwrap(),
+                env::var("HOME").unwrap(),
                 &BINARY_NAME, //.clone(),
             )
         );
@@ -119,7 +119,7 @@ mod tests {
             config_path("config.toml"),
             format!(
                 "{}\\{}\\config.toml",
-                std::env::var("APPDATA").unwrap(),
+                env::var("APPDATA").unwrap(),
                 &BINARY_NAME.clone()
             )
         );
@@ -133,7 +133,7 @@ mod tests {
             config_path("config.toml"),
             format!(
                 "{}/.config/project-template-{}-bin_name/config.toml",
-                std::env::var("HOME").unwrap(),
+                env::var("HOME").unwrap(),
                 &BINARY_NAME.clone(),
             )
         );

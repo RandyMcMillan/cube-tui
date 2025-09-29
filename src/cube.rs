@@ -16,7 +16,7 @@ enum Face {
     None,
 }
 
-impl std::fmt::Display for Face {
+impl fmt::Display for Face {
     fn fmt(&self, f: &mut Formatter<'_>) -> Result<(), fmt::Error> {
         let c = match self {
             Face::U => 'U',
@@ -39,7 +39,7 @@ struct Move {
     half_turn: bool,
 }
 
-impl std::fmt::Display for Move {
+impl fmt::Display for Move {
     fn fmt(&self, f: &mut Formatter<'_>) -> Result<(), fmt::Error> {
         let primestr = match self.prime {
             true => "\'",

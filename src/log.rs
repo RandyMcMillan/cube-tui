@@ -10,12 +10,12 @@ use tracing_subscriber::{
 
 // Custom tracing layer to send log events over mpsc
 struct MpscLayer {
-    sender: Sender<Message>,
+    sender: Sender<LogMessage>,
 }
 
 /// Custom tracing event that is send and sync
 #[derive(Clone, Debug)]
-pub struct Message {
+pub struct LogMessage {
     /// The log level of the event
     pub level: Level,
     /// The log message of the event
@@ -43,7 +43,7 @@ where
         let mut visitor = FieldVisitor { message: None };
         event.record(&mut visitor);
 
-        let event_data = Message {
+        let event_data = LogMessage {
             level: *event.metadata().level(),
             message: visitor.message.unwrap_or_default(),
         };
@@ -58,7 +58,7 @@ pub struct Log;
 
 impl Log {
     /// Starts the logger and returns the task handle and receiver for the log messages.
-    pub fn init() -> Receiver<Message> {
+    pub fn init() -> Receiver<LogMessage> {
         let (sender, receiver) = mpsc::channel(16);
 
         let filter = EnvFilter::from_default_env();
