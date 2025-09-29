@@ -108,6 +108,8 @@ impl Events {
                                 MouseEventKind::Up(button) => Key::ReleasedButton(button),
                                 MouseEventKind::Drag(button) => Key::Drag(button),
                                 MouseEventKind::Moved => Key::Moved,
+                                MouseEventKind::ScrollLeft => Key::ScrollUp,
+                                MouseEventKind::ScrollRight => Key::ScrollDown,
                             };
 
                             if let Err(err) = tx.send(Event::Input(key)).await {
