@@ -23,6 +23,20 @@ const HELP_TEXT: &'static str = include_str!("../text/help.txt");
 const WELCOME_TEXT: &'static str = include_str!("../text/welcome.txt");
 const CUBE_TEXT: &'static str = include_str!("../text/cube.txt");
 
+#[async_trait::async_trait]
+pub trait Ui: Send {
+    /// Run the UI
+    async fn run(&mut self) -> anyhow::Result<()>;
+}
+
+/// the TUI implementation
+pub mod tui;
+pub use tui::Tui;
+
+/// the headless implementation
+pub mod headless;
+pub use headless::Headless;
+
 pub fn run<B: Backend>(terminal: &mut Terminal<B>) -> Result<(), Box<dyn Error>> {
     // Create app and load times
     let pathstr = env::var("HOME")? + "/.local/share/cube-tui/times";
